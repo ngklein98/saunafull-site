@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Saunafull</title>
+<meta name="description" content="Three friends who love a good schvitz, building a better way to find and share saunas.">
+<meta property="og:title" content="About Saunafull">
+<meta property="og:description" content="Three friends who love a good schvitz.">
+<meta property="og:url" content="https://saunafull.com/about.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://saunafull.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --snow: #eef2f0;
+    --paper: #fbfcfb;
+    --spruce: #1c302f;
+    --moss: #526461;
+    --line: #cbd5d1;
+    --ember: #b84a1b;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font: 400 1.25rem/1.5 "EB Garamond", Garamond, Georgia, serif;
+    color: var(--spruce); background: var(--snow);
+  }
+  a { color: inherit; text-underline-offset: .25em; }
+  .wrap { width: min(1080px, 100% - 3rem); margin-inline: auto; }
+  h1, h2 { font-weight: 500; letter-spacing: -.015em; line-height: 1.05; text-wrap: balance; }
+  h1 { font-size: clamp(3.1rem, 8.5vw, 6.25rem); max-width: 11ch; }
+  h2 { font-size: clamp(2.1rem, 4vw, 3rem); }
+  p { max-width: 58ch; text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.5rem; }
+  .mark img { display: block; width: auto; height: 52px; }
+  nav { display: flex; gap: 1.5rem; font-size: 1.15rem; }
+  nav a { padding-block: .5rem; }
+
+  .btn {
+    font: inherit; font-weight: 600; display: inline-block; text-align: center; text-decoration: none; cursor: pointer;
+    padding: .8rem 1.4rem; border: 0; border-radius: 6px; background: var(--spruce); color: var(--paper);
+  }
+  .btn:hover { background: #2c4947; }
+  .btn.warm { background: var(--ember); }
+  .btn.warm:hover { background: #9a3c14; }
+  footer { padding-block: 2rem; color: var(--moss); font-size: 1.1rem; }
+
+  .about { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2.5rem 4rem; align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem); }
+  .about h1 { margin-bottom: 1.75rem; }
+  .about p + p { margin-top: 1.1rem; }
+  .about .btn { margin-top: 1.75rem; }
+  .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem 1.25rem; padding-bottom: clamp(3rem, 7vw, 5rem); }
+  figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  figcaption { margin-top: .75rem; color: var(--moss); font-style: italic; font-size: 1.15rem; }
+
+  @media (max-width: 760px) {
+    .about { grid-template-columns: 1fr; gap: 2rem; }
+    .lead { order: -1; }
+    .photos { grid-template-columns: 1fr 1fr; }
+    .photos figcaption { font-size: 1.05rem; line-height: 1.3; }
+    header { gap: .5rem .6rem; flex-wrap: wrap; }
+    .mark img { height: 34px; }
+    nav { gap: .75rem; font-size: 1rem; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a class="mark" href="./"><img src="logo.svg" width="176" height="52" alt="Saunafull"></a>
+  <nav>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="./#survey">Survey</a>
+    <a href="./#host">Share your sauna</a>
+  </nav>
+</header>
+
+<main class="wrap about">
+  <div>
+    <h1>Welcome!</h1>
+    <p>Saunafull is the brainchild of three friends who love a good schvitz.</p>
+    <p>After years of talking to strangers at the gym sauna, we decided we needed a better way to connect with sauna enthusiasts, both in our hometown and while we travel.</p>
+    <p>We want to build a network of free, paid, private, and public saunas, where people can connect with others or enjoy a quiet sweat on their own.</p>
+    <p>The app doesn't exist yet, but please join our network and follow along as we build.</p>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd9OuqoxdqwiKw9TyjYhv-95pyGRkwk2C5Vo0C4wMKENsXc-g/viewform?usp=pp_url&amp;entry.1146378538=Add+me+to+the+waitlist">Join the waitlist</a>
+  </div>
+  <figure class="lead">
+    <img src="friends.jpg" width="1400" height="1050" alt="Three friends grinning with their arms around each other in front of a small wooden sauna">
+    <figcaption>The founders, freshly schvitzed.</figcaption>
+  </figure>
+</main>
+
+<section class="wrap photos" aria-label="Photos">
+  <figure>
+    <img src="build.jpg" width="800" height="1067" loading="lazy" alt="Two friends standing on either side of a small wooden sauna at dusk">
+    <figcaption>We built our own first. It's still standing.</figcaption>
+  </figure>
+  <figure>
+    <img src="benches.jpg" width="800" height="1067" loading="lazy" alt="One friend sitting on the top bench of the unfinished sauna while another laughs below">
+    <figcaption>Rigorous bench testing.</figcaption>
+  </figure>
+  <figure>
+    <img src="stove.jpg" width="800" height="1067" loading="lazy" alt="A small black wood stove with a fire going inside the sauna">
+    <figcaption>The hardest worker on the team.</figcaption>
+  </figure>
+  <figure>
+    <img src="max.jpg" width="800" height="1067" loading="lazy" alt="Max, a white dog with black spots and a black face, on the top bench of the sauna">
+    <figcaption>Max, head of quality control.</figcaption>
+  </figure>
+</section>
+
+<footer class="wrap">Saunafull. Starting in New England.</footer>
+</body>
+</html>

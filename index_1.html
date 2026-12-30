@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saunafull: find a sauna anywhere</title>
+<meta name="description" content="Public saunas and private ones shared by their owners, all in one place. Starting in New England. Join the waitlist.">
+<meta property="og:title" content="Saunafull: find a sauna anywhere">
+<meta property="og:description" content="Public saunas and private ones shared by their owners. Starting in New England.">
+<meta property="og:url" content="https://saunafull.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c302f'/%3E%3Cpath d='M6 17 16 8l10 9v8H6z' fill='%23eef2f0'/%3E%3Crect x='13' y='17' width='6' height='5' fill='%23d9622b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --snow: #eef2f0;
+    --paper: #fbfcfb;
+    --spruce: #1c302f;
+    --moss: #526461;
+    --line: #cbd5d1;
+    --ember: #b84a1b;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font: 400 1.25rem/1.5 "EB Garamond", Garamond, Georgia, serif;
+    color: var(--spruce); background: var(--snow);
+  }
+  a { color: inherit; text-underline-offset: .25em; }
+  .wrap { width: min(1080px, 100% - 3rem); margin-inline: auto; }
+  h1, h2 { font-weight: 500; letter-spacing: -.015em; line-height: 1.05; text-wrap: balance; }
+  h1 { font-size: clamp(3.1rem, 8.5vw, 6.25rem); max-width: 11ch; }
+  h2 { font-size: clamp(2.1rem, 4vw, 3rem); }
+  p { max-width: 58ch; text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.5rem; }
+  .mark { font-weight: 600; font-size: 1.5rem; letter-spacing: -.01em; text-decoration: none; }
+  nav { display: flex; gap: 1.5rem; font-size: 1.15rem; }
+  nav a { padding-block: .5rem; }
+
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem 4rem; align-items: end; padding-block: clamp(2.5rem, 7vw, 5.5rem) 3rem; }
+  .hero p { color: var(--moss); margin-bottom: 1.5rem; }
+
+  .btn {
+    font: inherit; font-weight: 600; display: inline-block; text-align: center; text-decoration: none; cursor: pointer;
+    padding: .8rem 1.4rem; border: 0; border-radius: 6px; background: var(--spruce); color: var(--paper);
+  }
+  .btn:hover { background: #2c4947; }
+  .btn.warm { background: var(--ember); }
+  .btn.warm:hover { background: #9a3c14; }
+  .hero .note { font-size: 1.1rem; margin: .75rem 0 0; }
+
+  .scene { display: block; width: 100%; height: clamp(230px, 36vw, 460px); }
+  .steam path { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; opacity: .75; }
+  @media (prefers-reduced-motion: no-preference) {
+    .steam path { animation: rise 7s ease-in-out infinite; }
+    .steam path:nth-child(2) { animation-delay: -3.5s; }
+    @keyframes rise { 0% { transform: translateY(14px); opacity: 0 } 45% { opacity: .8 } 100% { transform: translateY(-26px); opacity: 0 } }
+  }
+
+  .about { background: var(--paper); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; }
+  .about h2 { margin-bottom: 1rem; }
+  .about p { color: var(--moss); }
+
+  .survey { padding-block: clamp(3rem, 7vw, 5rem); }
+  .survey .wrap { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .survey p { color: var(--moss); margin-top: .6rem; }
+
+  .host { background: var(--spruce); color: var(--snow); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  .host .wrap { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .host p { color: #c0cfcb; margin-top: 1rem; }
+  .host :focus-visible { outline-color: #ffb48f; }
+
+  footer { padding-block: 2rem; color: var(--moss); font-size: 1.1rem; }
+
+  @media (max-width: 760px) {
+    .hero, .about .wrap { grid-template-columns: 1fr; }
+    .hero { padding-top: 2rem; }
+    header { gap: .75rem; }
+    nav { gap: .9rem; font-size: 1.05rem; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a class="mark" href="./">Saunafull</a>
+  <nav>
+    <a href="about.html">About</a>
+    <a href="#survey">Survey</a>
+    <a href="#host">Share your sauna</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h1>Find a sauna anywhere.</h1>
+    <div>
+      <p>Public saunas, plus private ones shared by their owners, all in one place. We're starting in New England.</p>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd9OuqoxdqwiKw9TyjYhv-95pyGRkwk2C5Vo0C4wMKENsXc-g/viewform?usp=pp_url&amp;entry.1146378538=Add+me+to+the+waitlist">Join the waitlist</a>
+      <p class="note">Leave your email in the short form that opens.</p>
+    </div>
+  </section>
+
+  <svg class="scene" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A small sauna with a glowing window beside a still lake">
+    <rect width="1440" height="460" fill="#eef2f0"/>
+    <path d="M0 250 180 190 330 225 520 150 700 215 880 165 1080 220 1270 170 1440 215V340H0z" fill="#d5dfdb"/>
+    <path d="M0 285 220 245 430 275 660 235 900 275 1150 240 1440 275V340H0z" fill="#b6c6c0"/>
+    <g fill="#48635f">
+      <path d="M500 330 530 205 560 330zM552 330 576 238 600 330zM452 330 474 250 496 330zM960 330 988 215 1016 330zM1010 330 1030 252 1050 330z"/>
+    </g>
+    <rect y="328" width="1440" height="132" fill="#9db3ad"/>
+    <path d="M380 328H1120L1060 346H440z" fill="#fbfcfb"/>
+    <g class="steam"><path d="M822 188c-16-18 14-30 0-50s12-28 2-44"/><path d="M836 184c-12-16 14-26 2-44s10-24 4-38"/></g>
+    <rect x="818" y="196" width="18" height="52" fill="#1c302f"/>
+    <path d="M640 256 750 202 860 256V332H640z" fill="#2b4643"/>
+    <path d="M622 262 750 196 878 262" fill="none" stroke="#1c302f" stroke-width="10"/>
+    <g stroke="#1c302f" stroke-width="2" opacity=".55"><path d="M640 272H860M640 288H860M640 304H860M640 320H860"/></g>
+    <rect x="668" y="270" width="72" height="36" fill="#f0a05a"/><path d="M704 270V306" stroke="#1c302f" stroke-width="4"/>
+    <rect x="786" y="264" width="40" height="68" fill="#1c302f"/><rect x="798" y="276" width="16" height="22" fill="#f0a05a"/>
+    <g fill="#f0a05a" opacity=".6"><rect x="672" y="360" width="64" height="5" rx="2"/><rect x="680" y="376" width="48" height="4" rx="2"/><rect x="688" y="392" width="34" height="4" rx="2"/></g>
+    <g stroke="#c4d2cd" stroke-width="3" stroke-linecap="round"><path d="M160 380H300M980 392H1160M400 424H520M1220 364H1330M860 430H940"/></g>
+  </svg>
+
+  <section class="about">
+    <div class="wrap">
+      <div>
+        <h2>Sauna enthusiasts</h2>
+        <p>Traveling for work, on a ski weekend, or just new in town: see what's nearby, from free public saunas to a backyard barrel down the road. Then request a time.</p>
+      </div>
+      <div>
+        <h2>Sauna owners</h2>
+        <p>List yours, whether it's a homemade four-seater or something fancier. You decide who comes, when, and whether to charge.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="survey" id="survey">
+    <div class="wrap">
+      <div>
+        <h2>Help us build</h2>
+        <p>Own a sauna, or always looking for one? Tell us what would make this useful to you.</p>
+      </div>
+      <div>
+        <a class="btn warm" href="https://docs.google.com/forms/d/e/1FAIpQLSd9OuqoxdqwiKw9TyjYhv-95pyGRkwk2C5Vo0C4wMKENsXc-g/viewform">Take the survey</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="host" id="host">
+    <div class="wrap">
+      <div>
+        <h2>Have a sauna to share?</h2>
+        <p>Tell us where it is and leave your email. We'll contact you when hosting opens. Signing up doesn't commit you to anything.</p>
+      </div>
+      <div>
+        <a class="btn warm" href="https://docs.google.com/forms/d/e/1FAIpQLSd9OuqoxdqwiKw9TyjYhv-95pyGRkwk2C5Vo0C4wMKENsXc-g/viewform?usp=pp_url&amp;entry.1146378538=I+have+a+sauna+on+my+property+and+might+want+to+share+it">Sign up as a host</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Saunafull. Starting in New England.</footer>
+
+</body>
+</html>
